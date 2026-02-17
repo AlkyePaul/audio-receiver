@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { useRef } from "react";
+import { Text, StyleSheet, ScrollView } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import AudioPlayer from "../../components/AudioPlayer";
 import { useI18n } from "../../i18n";
@@ -10,7 +11,7 @@ export default function ChannelPage() {
   const channelName = Array.isArray(channel) ? channel[0] : channel;
 
   const { t } = useI18n();
-  const userName = `user-${Math.floor(Math.random() * 10000)}`;
+  const userName = useRef(`user-${Math.floor(Math.random() * 10000)}`).current;
 
   return (
     <ScrollView 

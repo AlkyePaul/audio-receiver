@@ -20,10 +20,7 @@ export function useLiveKitConnectionQuality(roomRef, connected) {
 
     function findHostParticipant() {
       const remotes = Array.from(room.remoteParticipants.values());
-
-      // 🎯 Host = the only participant publishing audio
       const host = remotes.find((p) => p.audioTracks.size > 0);
-
       return host || null;
     }
 
@@ -33,32 +30,30 @@ export function useLiveKitConnectionQuality(roomRef, connected) {
 
       const q = mapQualityEnum(host.connectionQuality);
       setQuality(q);
-      console.log("📶 HOST QUALITY:", q, "| host:", host.identity);
+      console.log("HOST QUALITY:", q, "| host:", host.identity);
     }
 
-    room.on(RoomEvent.ConnectionQualityChanged, (participant, q) => {
+    const onQualityChanged = (participant) => {
       if (participant.isLocal) return;
-      if (participant.audioTracks.size === 0) return; // skip ghost participants
+      if (participant.audioTracks.size === 0) return;
       updateQualityFromHost();
-    });
+    };
 
-    room.on(RoomEvent.ParticipantConnected, () => {
+    const onParticipantConnected = () => {
       updateQualityFromHost();
-    });
+    };
 
-    room.on("room-connected", () => {
-      updateQualityFromHost();
-    });
+    room.on(RoomEvent.ConnectionQualityChanged, onQualityChanged);
+    room.on(RoomEvent.ParticipantConnected, onParticipantConnected);
 
     // Initial scan
     updateQualityFromHost();
 
     return () => {
-      room.off(RoomEvent.ConnectionQualityChanged);
-      room.off(RoomEvent.ParticipantConnected);
-      room.off("room-connected");
+      room.off(RoomEvent.ConnectionQualityChanged, onQualityChanged);
+      room.off(RoomEvent.ParticipantConnected, onParticipantConnected);
     };
-  }, [connected]);
+  }, [connected, roomRef]);
 
   return quality;
 }

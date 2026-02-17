@@ -54,14 +54,6 @@ const styles = StyleSheet.create({
    justifyContent: "center",
    alignItems: "center",
   },
-  handle: {
-    alignSelf: "center",
-    width: 40,
-    height: 5,
-    backgroundColor: "#d1d5db",
-    borderRadius: 100,
-    marginBottom: VAR.md,
-  },
   title: {
     ...VAR.title,
     marginBottom: VAR.sm,
@@ -93,6 +85,17 @@ const styles = StyleSheet.create({
   },
   langChipTextActive: {
     color: "white",
-  }
-
+  },
+  closeButton: {
+    alignSelf: "flex-end",
+    paddingHorizontal: VAR.lg,
+    paddingVertical: VAR.sm,
+    borderRadius: 999,
+    backgroundColor: VAR.primaryDark,
+    marginTop: VAR.md,
+  },
+  closeButtonText: {
+    color: "white",
+    fontWeight: "600",
+  },
 });
